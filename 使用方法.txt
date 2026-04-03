@@ -1,0 +1,141 @@
+Codex 会话标题编辑器 / Codex Session Curator
+开发者：烛龙
+主页：https://github.com/GeniusDog
+
+==============================
+一、项目内不同文件的作用
+==============================
+1. app.py
+主程序源码。
+如果你用 Python 运行源码版本，实际启动的就是这个文件。
+
+2. README.md
+项目完整说明文档。
+里面包含中英文说明、运行要求、功能介绍、代码结构、Windows 和 macOS 的运行方式。
+
+3. 使用方法.txt
+当前这个文件。
+用于快速告诉使用者每个文件的用途，以及该怎么启动程序。
+
+4. 启动编辑器.cmd
+Windows 下双击启动源码版本。
+适合本机已经安装 Python 3 的情况。
+
+5. 打包EXE.cmd
+Windows 下重新打包 EXE。
+如果你修改了源码，想重新生成 exe，就运行这个文件。
+
+6. 启动编辑器_mac.command
+macOS 下双击启动源码版本。
+适合 Mac 已安装 Python 3 的情况。
+
+7. 打包APP_mac.command
+macOS 下重新打包 .app。
+需要在 Mac 上执行。
+
+8. Codex-Session-Curator.spec
+Windows 打包配置文件。
+这是 PyInstaller 生成的配置，不是普通用户日常使用时要打开的文件。
+
+9. dist\Codex-Session-Curator.exe
+已经生成好的 Windows 可执行程序。
+Windows 用户优先直接运行这个文件。
+
+10. build
+打包过程生成的临时目录。
+普通使用时不用管。
+
+
+==============================
+二、不同系统怎么启动
+==============================
+【Windows 推荐方式】
+
+直接双击：
+dist\Codex-Session-Curator.exe
+
+说明：
+这是最适合普通用户的方式。
+不需要额外自己手动运行 Python。
+
+
+【Windows 源码方式】
+双击：
+启动编辑器.cmd
+
+或者命令行运行：
+python app.py
+
+说明：
+这种方式要求本机已经安装 Python 3。
+
+
+【macOS 源码方式】
+双击：
+启动编辑器_mac.command
+
+或者终端运行：
+python3 app.py
+
+说明：
+这种方式要求 Mac 已安装 Python 3。
+
+
+【macOS 打包 .app 方式】
+双击：
+打包APP_mac.command
+
+或者终端运行：
+python3 -m pip install pyinstaller --index-url https://pypi.org/simple
+python3 -m PyInstaller --noconfirm --clean --windowed --name "Codex Session Curator" app.py
+
+说明：
+这个方式不是直接使用程序，而是把程序打包成 Mac 可以双击运行的 .app。
+
+
+==============================
+三、运行程序前要满足什么条件
+==============================
+1. Windows 运行 exe 时：
+只需要是 Windows 系统，并且当前用户目录下存在 Codex 的本地数据目录。
+
+2. Windows 运行源码时：
+需要 Windows + Python 3 + 本地 .codex 数据目录。
+
+3. macOS 运行源码时：
+需要 macOS + Python 3 + 本地 .codex 数据目录。
+
+4. macOS 打包 .app 时：
+需要 macOS + Python 3 + 网络可安装 PyInstaller。
+
+
+==============================
+四、程序读取的数据位置
+==============================
+Windows：
+C:\Users\当前用户名\.codex
+
+macOS：
+~/.codex
+
+程序主要会读取：
+- session_index.jsonl
+- sessions 目录
+
+
+==============================
+五、给使用者的最简说明
+==============================
+如果你是 Windows 用户：
+优先直接双击 dist\Codex-Session-Curator.exe
+
+如果你是 Mac 用户：
+先双击 启动编辑器_mac.command
+如果想做成 .app，再运行 打包APP_mac.command
+
+如果你是开发者：
+主要看 README.md 和 app.py
+
+如果你想省事，且电脑上有python环境，下载该项目之后，直接双击cmd程序，即可看到该软件直接使用。
+
+注意事项：当你使用软件更新了codex标题之后，可能看到开发环境中没发生变化。需要你关闭开发环境，便能看到更新后的标题了。
