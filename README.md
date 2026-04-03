@@ -8,6 +8,9 @@
 
 一个用于管理本地 Codex 会话的小工具。它可以读取本机的 `session_index.jsonl` 和 `sessions` 目录，帮助你更轻松地完成会话命名、内容预览和无用记录清理。
 
+<img width="1442" height="1165" alt="image" src="https://github.com/user-attachments/assets/8a0d388b-054f-496f-8794-ddcd403fed20" />
+
+
 ## 中文说明
 
 ### 作者与版权
